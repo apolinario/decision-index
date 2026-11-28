@@ -1,0 +1,5 @@
+# Model submissions
+
+| Model | Boards / public index | Results | Inference code | Reproduction hardware | Inference settings |
+| --- | --- | --- | --- | --- | --- |
+| [Cairn-9B](https://huggingface.co/Jack123236/Cairn-9B/tree/84e6fd1c830dac34063d4101fac21c2aa5093934) | Vision 80.53 (Public 0.3, complete) | [Scores](https://huggingface.co/datasets/Jack123236/Cairn-9B-Results/blob/ac17b4140d5893d83671556494deee5484ee3545/runs/vision/vision-scores.json) · [Results](https://huggingface.co/datasets/Jack123236/Cairn-9B-Results/tree/ac17b4140d5893d83671556494deee5484ee3545) | [D3Engine](https://huggingface.co/Jack123236/Cairn-9B/tree/84e6fd1c830dac34063d4101fac21c2aa5093934/inference) | A800 | BF16, FP32 readout, batch size 8, `max_batch_tokens=8192`, 589,824–1,638,400 pixels, OCR off. [Run settings](https://huggingface.co/datasets/Jack123236/Cairn-9B-Results/blob/ac17b4140d5893d83671556494deee5484ee3545/runs/vision/environment.json) · [Reproduction](https://huggingface.co/datasets/Jack123236/Cairn-9B-Results/blob/ac17b4140d5893d83671556494deee5484ee3545/README.md#run) |
