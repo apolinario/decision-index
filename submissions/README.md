@@ -1,0 +1,5 @@
+# Model submissions
+
+| Model | Boards / public index | Results | Inference code | Reproduction hardware | Inference settings |
+| --- | --- | --- | --- | --- | --- |
+| [Tanager-9B](https://huggingface.co/Hellen123456/Tanager-9B/tree/c113c2e35e226b625390e5c7dbd994c0f3d61ce9) | Vision 75.68 (Public 0.3, complete) | [Scores](https://huggingface.co/datasets/Hellen123456/Tanager-9B-Results/blob/75043219fb1d39d5ee34082df2770599dd1ca948/runs/vision/vision-scores.json) · [Results](https://huggingface.co/datasets/Hellen123456/Tanager-9B-Results/tree/75043219fb1d39d5ee34082df2770599dd1ca948) | [D3Engine](https://huggingface.co/Hellen123456/Tanager-9B/tree/c113c2e35e226b625390e5c7dbd994c0f3d61ce9/inference) | A800 | BF16, FP32 readout, batch size 8, `max_batch_tokens=8192`, 589,824–1,638,400 pixels, OCR off. [Run settings](https://huggingface.co/datasets/Hellen123456/Tanager-9B-Results/blob/75043219fb1d39d5ee34082df2770599dd1ca948/runs/vision/environment.json) · [Reproduction](https://huggingface.co/datasets/Hellen123456/Tanager-9B-Results/blob/75043219fb1d39d5ee34082df2770599dd1ca948/README.md#run) |
