@@ -1,5 +1,5 @@
 # Model submissions
 
-| Model | Public 0.3 index | Complete public results | Reproduction |
-|---|---:|---|---|
-| [Ainvest-Decision-31b-v3.0](https://huggingface.co/Ainvest-World/Ainvest-Decision-31b-v3.0/tree/686ece5b10067fd4df3616a7a1cde502ae3a5c77) | **71.97** (raw 78.62) | [scores.json](https://huggingface.co/datasets/Ainvest-World/Ainvest-Decision-31b-v3.0-decision-index-results/blob/de62e171b490ad1bd3ea4ab20634ea1b49c5e79c/runs/gemma-5650/scores.json) | [README](Ainvest-Decision-31b-v3.0/README.md) |
+| Model | Public 0.3 index | Complete public results | Engine / revision | Public run hardware | Inference settings and limits | Reproduction |
+|---|---:|---|---|---|---|---|
+| [Ainvest-Decision-31b-v3.0](https://huggingface.co/Ainvest-World/Ainvest-Decision-31b-v3.0/tree/d2cec9483b721bf33ab6013336c0a13501d20cf5) | **71.97** (raw 78.62) | [scores.json](https://huggingface.co/datasets/Ainvest-World/Ainvest-Decision-31b-v3.0-decision-index-results/blob/de62e171b490ad1bd3ea4ab20634ea1b49c5e79c/runs/gemma-5650/scores.json) | Original packed BF16 run with PyTorch 2.14.0+cu126 / Transformers 5.17.0 ([environment](https://huggingface.co/datasets/Ainvest-World/Ainvest-Decision-31b-v3.0-decision-index-results/blob/de62e171b490ad1bd3ea4ab20634ea1b49c5e79c/runs/gemma-5650/environment.json)); review adapter `ainvest_decision.engine:AinvestDecisionEngine` at the linked model revision, kit `25c6ec7` | 8 × NVIDIA H200 replicas | Bidirectional global / causal sliding attention, native label-token scoring, temperature 1.0, conditional read-twice up to 3,000 tokens per question, pack 16 questions / 16,384 tokens, sort window 128. Text only, 2–255 choice options, 262,144 rendered tokens per question, no truncation. | [README](Ainvest-Decision-31b-v3.0/README.md) |
