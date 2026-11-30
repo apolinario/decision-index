@@ -1,0 +1,5 @@
+# Submissions
+
+| Board | Model | Hub repo | Results | Engine and options | Kit commit | Hardware | Resolution | Declared limits |
+|---|---|---|---|---|---|---|---|---|
+| **vision** | DI-Decision-4B | [Model](https://huggingface.co/Sherhom/DI-Decision-4B/tree/0b42e775e21e8a890af28999da85ee2d31202873) | [Complete run](https://huggingface.co/datasets/Sherhom/decision-index-results/tree/002b7dbbd7beb70adecaa7a20f5699765fa4b5d4/runs/di-decision-4b) · [scores](https://huggingface.co/datasets/Sherhom/decision-index-results/blob/002b7dbbd7beb70adecaa7a20f5699765fa4b5d4/runs/di-decision-4b/vision-scores.json) | `inference.engine:DecisionEngine`; `model=.`; `device=cuda:0`; `verify=full`; defaults otherwise (`attn_mask=block`, `prompt_style=board`, `readout=1`, `max_pixels=1638400`) | `25c6ec7b6b5f44a216c63c3a700de3a9c6d6699d` | Single NVIDIA A10 24GB; bfloat16; sdpa; single process, one row per forward | Native up to 1,638,400 pixels per image; no author cap below that (the Qwen3.5 processor's own 16.7 MP cap is never lowered) | One choice question per request; criteria keyed A..L, at most 12 options; images only, no video; no truncation, no option filtering |
