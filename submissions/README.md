@@ -1,0 +1,5 @@
+# Decision Index submissions
+
+| Model | Model repository | Complete public results | Engine / commit | Hardware / settings |
+|---|---|---|---|---|
+| DawDun-4B-v1.1 | [Model](https://huggingface.co/Doffe/DawDun-4B-v1.1) | [Text: 70.40](https://huggingface.co/datasets/Doffe/DawDun-4B-v1.1-Decision-Index/blob/988e9a1b2dcd1535245513db0a0056cffe1bb063/runs/dawdun-4b-v1.1/scores.json); [Vision: 75.393218](https://huggingface.co/datasets/Doffe/DawDun-4B-v1.1-Decision-Index/blob/988e9a1b2dcd1535245513db0a0056cffe1bb063/runs/dawdun-4b-v1.1/vision/vision-scores.json); [complete results](https://huggingface.co/datasets/Doffe/DawDun-4B-v1.1-Decision-Index) | `engine:D3Engine`; `d31af19c2018d33121b633580748f39c4db232e2`; [adapter](https://huggingface.co/Doffe/DawDun-4B-v1.1/blob/d31af19c2018d33121b633580748f39c4db232e2/engine.py) | NVIDIA H800; BF16 forward; T=1.0; no generated reasoning or KV cache; 255 candidates; 65,536 text / 10,000 expanded vision tokens; ≤4 images, ≤1,638,400 pixels/image; no truncation or option filtering; see linked environment records for worker and memory-fallback details. |
