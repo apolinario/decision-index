@@ -1,0 +1,5 @@
+# Submissions
+
+| Model | Track | Public index | Complete results | Engine and kit | Hardware | Inference settings and limits |
+|---|---|---:|---|---|---|---|
+| [Valrico-400M-v4](https://huggingface.co/eppingt/Valrico-400M-v4/tree/0cd72087e0be6d264452644ae570e902bca18d15) @ `0cd72087` (open weights, Strict Apache-2.0) | Text 0.3 | 26.94 | [scores.json](https://huggingface.co/datasets/eppingt/decision-index-results/blob/52193ae6a0ece19a0d81e95ae2d64b7803f434c7/runs/valrico-400m-v4/scores.json) ([complete run](https://huggingface.co/datasets/eppingt/decision-index-results/tree/52193ae6a0ece19a0d81e95ae2d64b7803f434c7/runs/valrico-400m-v4)) | `di_engine:ValricoV4Engine` ([`submissions/valrico-400m-v4/di_engine.py`](valrico-400m-v4/di_engine.py) & bundled in model repo @ `0cd72087`); kit `f8552a1` (0.3 public suite) | 1 × NVIDIA RTX PRO 6000 Blackwell Server Edition (96 GB) | Text only; `max_tokens=8192`, `trim_long_records=False` (strictly raises `Unsupported` > 8192, zero truncation; 140,170 / 140,178 scoreable ok, 8 unsupported, 0 errors), `batch_tokens=32768`, `enable_ops_router=True`, `auto_chunk_large_options=True`, `symmetrize=False`, `bf16` |
