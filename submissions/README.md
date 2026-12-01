@@ -1,0 +1,5 @@
+# Model submissions
+
+| Model | Edition | Decision Index | Complete results | Engine / commit | Hardware & settings | Declared limits |
+|---|---|---:|---|---|---|---|
+| [Herb-150M v1.1.4](https://huggingface.co/ericlewis/herb-150m/tree/6bff1d3c61164c958b8fb79771b16278b7862b41) @ `6bff1d3c` (open weights, Apache-2.0) | 0.3 | 42.94 | [scores.json](https://huggingface.co/datasets/ericlewis/herb-150m-decision-index-results/blob/3da5a48633b880fc62b169dac10f771236d1d481/runs/herb-150m-v1.1.4/scores.json) ([complete run](https://huggingface.co/datasets/ericlewis/herb-150m-decision-index-results/tree/3da5a48633b880fc62b169dac10f771236d1d481/runs/herb-150m-v1.1.4)) | `testforge.eval.di_herb_engine:HerbEngine` @ `6bff1d3c`; kit `25c6ec7` (0.3) | 1x NVIDIA GB10 (DGX Spark); bf16 backbone + fp32 `HybridSetAttentionHead`, PyTorch blocked sliding-window SDPA, `orders=1`, calibrated `cal_a`/`cal_b` | Text only; 32,768 max input tokens (`on_overflow="error"`, no truncation; 140,603 / 140,178 answered, 17 unsupported) |
