@@ -1,0 +1,11 @@
+# Submissions
+
+| Model (evaluated revision) | Public 0.3 score | Run report |
+| --- | ---: | --- |
+| [t-tech/T-Decision-1-27B](https://huggingface.co/t-tech/T-Decision-1-27B/tree/26e77203b657719967000fe6682bac465559cf6d) | 70.84 | [scores.json](https://huggingface.co/datasets/kylecr4ne/t-decision-1-jev-decision-index-results/blob/1134c27474503176ee4ce2a0514e038b75ebe602/runs/t-decision-1-27b-bf16/scores.json) |
+| [t-tech/T-Decision-1-9B](https://huggingface.co/t-tech/T-Decision-1-9B/tree/a034d52dd1010cdbb832b83f3d8e8332d4025b38) | 70.66 | [scores.json](https://huggingface.co/datasets/kylecr4ne/t-decision-1-jev-decision-index-results/blob/1134c27474503176ee4ce2a0514e038b75ebe602/runs/t-decision-1-9b-bf16/scores.json) |
+| [t-tech/T-Decision-1-4B](https://huggingface.co/t-tech/T-Decision-1-4B/tree/c3312e62e5b1d0a1b6cf06bee56eb5cbacd4ca6a) | 68.48 | [scores.json](https://huggingface.co/datasets/kylecr4ne/t-decision-1-jev-decision-index-results/blob/1134c27474503176ee4ce2a0514e038b75ebe602/runs/t-decision-1-4b-bf16/scores.json) |
+| [t-tech/T-Decision-1-2B](https://huggingface.co/t-tech/T-Decision-1-2B/tree/e950b63d2acc2a1bb91702fa24ea82594d1f743f) | 64.36 | [scores.json](https://huggingface.co/datasets/kylecr4ne/t-decision-1-jev-decision-index-results/blob/1134c27474503176ee4ce2a0514e038b75ebe602/runs/t-decision-1-2b-bf16/scores.json) |
+| [t-tech/T-Decision-1-0.8B](https://huggingface.co/t-tech/T-Decision-1-0.8B/tree/5dc30f6f882da2d23cbadf9c26169d7f1594e27b) | 55.31 | [scores.json](https://huggingface.co/datasets/kylecr4ne/t-decision-1-jev-decision-index-results/blob/1134c27474503176ee4ce2a0514e038b75ebe602/runs/t-decision-1-0.8b-bf16/scores.json) |
+
+All five checkpoints used the [Decision Index HTTP runner and scorer](https://github.com/apolinario/decision-index/tree/25c6ec7b6b5f44a216c63c3a700de3a9c6d6699d) with the checkpoint’s published adapter and SGLang 0.5.22. Each replica ran in BF16 on one NVIDIA H100 80 GB with tensor parallelism of 1, FlashInfer attention, and a 32,768-token context window. The adapter supports 2–256 options for Choice questions. The [results dataset and reproduction commands](https://huggingface.co/datasets/kylecr4ne/t-decision-1-jev-decision-index-results/blob/1134c27474503176ee4ce2a0514e038b75ebe602/README.md) include the exact server settings and the public run’s parallelization procedure.
