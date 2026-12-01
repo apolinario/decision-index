@@ -1,0 +1,3 @@
+# Model submissions
+
+- **WY-decision-v1** · [Model and reproduction settings](https://huggingface.co/peng12345/WY-decision-v1/tree/ace3785c9fa02e6da55fc555e96356d93685c13e) · [Text Public 0.3 scores](https://huggingface.co/datasets/peng12345/WY-decision-v1-decision-index-results/blob/c9b90f16fa823b81188096b8fda478a9e4ef0a92/runs/WY-decision-v1-text-public-0.3/scores.json) · [Run files](https://huggingface.co/datasets/peng12345/WY-decision-v1-decision-index-results/tree/c9b90f16fa823b81188096b8fda478a9e4ef0a92/runs/WY-decision-v1-text-public-0.3) · Public Index **73.93** · Official HTTP engine at `25c6ec7b6b5f44a216c63c3a700de3a9c6d6699d` · CUDA BF16, 40,000-token context and up to 255 options per question · One serial stream per GPU on 1 × A100 80 GB and 3 × A800 80 GB.
