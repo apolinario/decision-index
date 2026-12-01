@@ -5,4 +5,4 @@
 - [Run both panels and rescore predictions](https://huggingface.co/datasets/echoxvf/SingVL_S1_27B-DI-results/tree/414ca53abd908c0bb05edd79c46fa99bee50148a)
 - [Decision Index kit](https://github.com/apolinario/decision-index/tree/f5a6e4fd85fed05e77878dfc4966d0568bfb45ec)
 - Native engine `inference.engine:D3Engine`, BF16, prefix-bidirectional full attention, causal Gated DeltaNet, KV cache disabled. Vision uses `image_max_pixels=1638400`. Public inference uses 16 independent PPU-ZW810E replicas, each serving one request at a time.
-- The full public run is in progress. Pinned predictions and scores will be added before requesting review.
+- All 12,210 Vision requests completed successfully. The official scorer reports 84.2976. The full Text run is in progress.
