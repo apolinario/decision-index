@@ -1,0 +1,5 @@
+# Model submissions
+
+| Model | Boards | Model revision | Public results | Engine and toolkit | Hardware and settings |
+|---|---|---|---|---|---|
+| [wps-decision-1 v1.0](https://huggingface.co/Kingsoft-Office/wps-decision-1/tree/97b1eabd737fb63a0d053305f41f9a17d4c3c1dc) | Vision only | `97b1eabd737fb63a0d053305f41f9a17d4c3c1dc` | [Public Vision 81.6376, 12,210 / 12,210 successful](https://huggingface.co/datasets/Kingsoft-Office/wps-decision-1-decision-index/blob/410c05ffe9020fb457c235c7302443a1c5cc706e/runs/wps-vision/vision-scores.json) | Native `/v1/systemone` via the decision-model-eval HTTP client. Predictions independently re-scored with Decision Index toolkit `25c6ec7b6b5f44a216c63c3a700de3a9c6d6699d`. | Eight client workers, standard client image cap of 1,638,400 pixels per image. Exact server hardware and launch settings were not captured. [Pinned results, deployment example and reproduction](https://huggingface.co/datasets/Kingsoft-Office/wps-decision-1-decision-index/tree/410c05ffe9020fb457c235c7302443a1c5cc706e). |
