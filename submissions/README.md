@@ -15,9 +15,9 @@ Please evaluate `unique_jev` on the private Text tracks. The model uses a Qwen3.
 | Inference settings | `d3` prompt; noncausal full attention; temperature 1; question batch size 8; permutation averaging off |
 | Capacity | No fixed text-length cutoff; no truncation or option filtering; resource failures reported as unsupported |
 
-The original prediction ledger and score files are unchanged. The response alias `unique_jev_retrain_selected` refers to the submitted weights. Original per-node environment and weight identities are retained with the run.
+The original prediction ledger and score files are unchanged. The response alias `unique_jev_retrain_selected` refers to the submitted weights. Per-node environment and weight identities are retained; local model/suite paths use publication placeholders without changing inference settings.
 
-The checkpoint runtime is included in the model repository. The Public run used the local `d3` multi-GPU wrapper; its Git commit was not recorded. The provided single-request adapter `unique_jev_engine:UniqueJevEngine` uses the same checkpoint runtime and carries over the local wrapper's 8192 padded-token batching limit and OOM batch-size retry. The model and runtime revision is `cfa1dee76e4e01f30bc3accc6466ddeff321c516`; the results revision is `a51e1fe43ee5d127baa310b372a1ad85db8649bb`.
+The checkpoint runtime is included in the model repository. The Public run used the local `d3` multi-GPU wrapper; its Git commit was not recorded. The provided single-request adapter `unique_jev_engine:UniqueJevEngine` uses the same checkpoint runtime and carries over the local wrapper's 8192 padded-token batching limit and OOM batch-size retry; an OOM at batch size one is recorded as Unsupported("cuda_oom") after cache cleanup. The model and runtime revision is `c6487c9d6d4cbb08b658a8c1c018dc0a5e79ab3e`; the results revision is `3aedcc69a9ef35ce90158f42536b0b71475fd9ee`.
 
 After installing the official kit and the model's `requirements.txt`, download the model to `model/` and run:
 
@@ -35,4 +35,3 @@ PYTHONPATH="$PWD/model" python -m decision_index pipeline \
 ```
 
 Private scores and the required single-request RTX PRO 6000 latency measurement are pending maintainer evaluation.
-
