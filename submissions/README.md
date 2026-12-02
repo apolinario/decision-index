@@ -1,0 +1,5 @@
+# Model submissions
+
+| Model | Edition | Decision Index | Complete results | Engine / commit | Hardware & settings | Declared limits |
+|---|---|---:|---|---|---|---|
+| [unique_jev](https://huggingface.co/AAYu517/unique_jev/tree/c6487c9d6d4cbb08b658a8c1c018dc0a5e79ab3e) | Text 0.3 | 70.83 | [scores.json](https://huggingface.co/datasets/AAYu517/unique_jev-results/blob/3aedcc69a9ef35ce90158f42536b0b71475fd9ee/runs/unique_jev/scores.json) ([complete run](https://huggingface.co/datasets/AAYu517/unique_jev-results/tree/3aedcc69a9ef35ce90158f42536b0b71475fd9ee/runs/unique_jev)) | `unique_jev_engine:UniqueJevEngine` @ `c6487c9d6d4cbb08b658a8c1c018dc0a5e79ab3e`; Public run: local `d3` multi-GPU wrapper (Git commit not recorded) | 2 nodes × 8 NVIDIA A800 80GB, 8 concurrent requests/node; BF16 backbone + FP32 readout; `d3` prompt, noncausal full attention, temperature 1, question batch 8, padded-token budget 8192, permutation averaging off | No fixed text-length cutoff; no truncation or option filtering; OOM retry, then `Unsupported` |
