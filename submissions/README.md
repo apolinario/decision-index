@@ -1,0 +1,1 @@
+H2O-Lightning-Super-VL-120B v1.0 (https://huggingface.co/h2oai/h2o-lightning-super-vl-120b/tree/v1.0): text 70.41, vision 73.37. Results: https://huggingface.co/datasets/h2oai/h2o-lightning-super-vl-120b-decision-index/tree/v1.0. Kit f8552a13, http engine (text) and decide engine (vision) against the model's run_decision_index.sh server.
