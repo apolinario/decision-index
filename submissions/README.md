@@ -1,0 +1,3 @@
+# Decision Index submissions
+
+- [ren-1.1.2](https://huggingface.co/Secnd-AI/ren-1.1.2) (gated: weights and inference code for the maintainers on request), [complete public 0.3 run](https://huggingface.co/datasets/Secnd-AI/ren-1.1.2-di-results/tree/main/runs/ren-1.1.2), public index 42.41. Engine ren_zero.di_engine:SubmissionEngine (code/ in the model repo, ren commit afbc79de1c294911bb719f7969b73eee6e61aa83), suite tooling 25c6ec7b6b5f44a216c63c3a700de3a9c6d6699d. NVIDIA L4, fp16 backbone + fp32 head, no autocast, 7,936 input tokens per question (declared limit: longer requests are refused as Unsupported, never truncated; 9 scoreable requests), up to 16,384 padded tokens per forward pass, one forward pass per question batch. Latency on L4: median 38.8 ms, mean 72.0 ms.
