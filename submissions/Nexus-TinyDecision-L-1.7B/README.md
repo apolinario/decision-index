@@ -25,10 +25,10 @@ Latency is the kit's own HTTP measure: one request at a time, one RTX 5090, prom
 
 ## Model
 
-- Weights: [nexus-syntegra/Nexus-TinyDecision-L-1.7B-v2.0-SystemOne-Jev](https://huggingface.co/nexus-syntegra/Nexus-TinyDecision-L-1.7B-v2.0-SystemOne-Jev) at commit `eac0d6f28b1f4c789c8218431a1195110dd7f7ab`, under the LFM Open License v1.0 (free commercial use for a business under $10 million in annual revenue; the model card has the terms). The weight file is identified by the SHA-256 in the repo's `SHA256SUMS` (`fe65b984...1911746`). The file the run served is the file in the repository.
+- Weights: [nexus-syntegra/Nexus-TinyDecision-L-1.7B-v2.0-SystemOne-Jev](https://huggingface.co/nexus-syntegra/Nexus-TinyDecision-L-1.7B-v2.0-SystemOne-Jev) at commit `4e24212da43aa3b9d9b1e9294d27b6d10fe7eb52`, under the LFM Open License v1.0 (free commercial use for a business under $10 million in annual revenue; the model card has the terms). The weight file is identified by the SHA-256 in the repo's `SHA256SUMS` (`fe65b984...1911746`). The file the run served is the file in the repository, and it was already there at `eac0d6f2`, the revision this pull request named first. The commits since change the card, the checksum list and three files of the runtime package, and no weight.
 - GGUF files are in two separate repositories, `...-Jev-GGUF` and `...-Jev-IMatrix-GGUF`. The public run did not use them.
 - Base: `LiquidAI/LFM3-1.7B` at revision `1da06bec6a819da10b54c67e5c90972b46d81871`.
-- What was trained: one LoRA (rank 256, learning rate 4e-5, 2,744 steps over the first 87,815 text-only items of our mixture v25), merged into the base at strength 1.0, plus 273 reserved-token rows for the answer slot. The merged model is dense BF16 and has the base's layout.
+- What was trained: one LoRA (rank 256, learning rate 4e-5, 2,745 steps over the first 87,815 text-only items of our mixture v25), merged into the base at strength 1.0, plus 273 reserved-token rows for the answer slot. The merged model is dense BF16 and has the base's layout.
 
 ## How it was served
 
@@ -50,11 +50,21 @@ The reference engine reads the model in process, in bfloat16. vLLM 0.34 reads th
 
 `nexus_tinydecision/` in the model repository is a standalone System One server for this model. It needs `transformers` 5.23.0 and `torch`, reads in process and serves `POST /v1/systemone` and `GET /v1/models`, so the kit's `http` engine works against it unchanged. It is released under the Apache License 2.0.
 
+To read the public suite the way the public run did, install `nexus_tinydecision/requirements.txt` (and a `torch` build for the GPU) and start the server on a folder that holds the model repository:
+
+```bash
+env HF_HUB_OFFLINE=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True \
+  python -m nexus_tinydecision serve --model <folder of the model repository> \
+  --release-date 2026-12-05 --layout read_twice --max-prompt-tokens 32768 --port 8137
+```
+
+`--layout read_twice` is the default and is written out for clarity. The server does not check the model name in a request, so the kit's `http` engine needs only `--option base_url=http://127.0.0.1:8137`. With the default cap of 8,192 tokens, 1,099 suite requests would be refused with HTTP 422 and counted as unsupported.
+
 The package is a port of the training runtime that served the public run:
 
 - On 800 recorded requests from our own board and public-harness reads (none of them from the Decision Index suite), it produced the same input tokens and the same top answer as the training runtime on 800 of 800, and the largest change in any probability was 0.000000.
 - Its default cap on prompt length is 8,192 tokens, and it answers a longer request with HTTP 422. The public run had no cap. The longest read in the suite (prefix plus the longest question, read twice, through the package's own renderer) is 29,913 tokens, and 1,099 of the 140,620 requests are at or above 8,192, so start it with `--max-prompt-tokens 32768`, the model's window, to read the whole suite. The model card has a memory table: one question at 51,757 tokens peaked at 17.5 GiB on one RTX 5090.
-- A slice of the suite went through the package: the 60 longest requests by the kit's token count plus a seeded sample from every benchmark, 316 requests and 3,053 questions. The package at the weights' commit `eac0d6f2` answered 302 of them with the same top answer as the public run on 2,695 of 2,695 questions, and the largest change in any probability was 0.000000. It answered the other 14, all ToolRet requests of 25,000 to 50,000 kit tokens, with HTTP 503: it read eight questions at once and ran out of memory, which the runtime behind the public run avoids by halving the batch. The package in the model repository, from commit `6fde1bf3` onward (same weight file), halves the batch in the same way. With that change all 316 requests were answered, the top answer was the same on 3,053 of 3,053 questions, and the largest probability change was 0.000000.
+- A slice of the suite went through the package: the 60 longest requests by the kit's token count plus a seeded sample from every benchmark, 316 requests and 3,053 questions. The package at the weights' commit `eac0d6f2` answered 302 of them with the same top answer as the public run on 2,695 of 2,695 questions, and the largest change in any probability was 0.000000. It answered the other 14, all ToolRet requests of 25,000 to 50,000 kit tokens, with HTTP 503: it read eight questions at once and ran out of memory, which the runtime behind the public run avoids by halving the batch. The package in the model repository, from commit `6fde1bf3` onward (same weight file), halves the batch in the same way. Read from a clean download of `6fde1bf3` with `--max-prompt-tokens 32768`, all 316 requests were answered, the top answer was the same on 3,053 of 3,053 questions, and the largest probability change was 0.000000. The package files are the same at `4e24212d`, which changes the card and the checksum list only.
 - Not measured: a full public-suite run through this package.
 
 ## Read before trusting the number
