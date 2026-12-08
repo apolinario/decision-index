@@ -1,0 +1,3 @@
+# Submissions
+
+- **IF-YFXJ-27B-v3** · [Model and inference settings](https://huggingface.co/peng12345/IF-YFXJ-27B-v3/tree/558f5bf3bae6a69bde41f6c016a9dd3657fd486a) · [Text Public 0.3 scores](https://huggingface.co/datasets/peng12345/IF-YFXJ-27B-v3-decision-index-results/blob/0cc542f151c087d5806070d6abb3c579a9159818/runs/IF-YFXJ-27B-v3/scores.json) · [Run artifacts](https://huggingface.co/datasets/peng12345/IF-YFXJ-27B-v3-decision-index-results/tree/0cc542f151c087d5806070d6abb3c579a9159818/runs/IF-YFXJ-27B-v3) · Public Index **73.76** · Official HTTP engine at `25c6ec7b6b5f44a216c63c3a700de3a9c6d6699d` · 4 × NVIDIA A800-SXM4-80GB, BF16, vLLM 0.31.0, bidirectional prompt attention, 32,768-token context, 255-choice capacity.
