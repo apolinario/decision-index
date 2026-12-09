@@ -1,0 +1,5 @@
+# Submissions
+
+| Model | Edition | Decision Index | Complete results | Engine / commit | Hardware | Inference settings | Declared limits |
+|---|---|---:|---|---|---|---|---|
+| hdatf-Decision-4B-ko-v1 ([`Hdatf/hdatf-Decision-4B-ko-v1`](https://huggingface.co/Hdatf/hdatf-Decision-4B-ko-v1/tree/fd74981b3ec2222de180fc551cd2b5a2341b0abe) @ `fd74981`) | 0.3 | 67.63 | [`runs/hdatf-decision-4b-ko-v1`](https://huggingface.co/datasets/Hdatf/decision-index-results/tree/040c09bb5b4f5d7860800f064b798717f9ebdf76/runs/hdatf-decision-4b-ko-v1) | kit engine `http` against the model repo's `/v1/systemone` server (`source/src`, `python -m autojev.server`, unchanged Perplexity Decider v1.1 server, same serving modules as Adjudex-4B v7), model `jev-latest`; kit `25c6ec7`, unmodified runner and scorer | NVIDIA B200, two MIG 1g.45gb slices, one server process per slice | BF16; one forward pass per question, no text generated; calibration temperature 2.5324 from `decision_config.json`; default server settings | question branches over 8,192 tokens are rejected (HTTP 422, no truncation): 345 requests, including 30 in the scored set |
