@@ -1,0 +1,5 @@
+# Model submissions
+
+| Model | Edition | Decision Index | Complete results | Engine / commit | Hardware | Declared limits |
+|---|---|---:|---|---|---|---|
+| [RSI-Jev v7.1-VL 3B](https://huggingface.co/shgao/rsi-jev-v7.1-vl-3b) | 0.3 | 62.36 | [scores.json](https://huggingface.co/datasets/shgao/rsi-jev-benchmarks/blob/9b9d42b09431ed9d2e7967fdaede6cbc3e97a0d4/decision-index/runs/RSI-Jev-v7.1-VL-3B-0.3/scores.json) | `http` against `rsi-jev serve` of the v7.1-VL 3B package from [Shanghua-Gao/RSI-Jev](https://github.com/Shanghua-Gao/RSI-Jev/tree/0a02c35b11bd51371466803248e68755e27d7951) @ `0a02c35` (bitwise identical outputs to the code the run used, see the README), files byte-identical to HF tag `v7.1-VL-3B`, effort unset (default); runner `87d4650` (0.2.1 requests and the 0.3 GSM8K requests), 0.3 scoring (same code as the released 0.3 kit, `9eb2dbe`) | 1× RTX PRO 6000 Blackwell (all 153,397 requests); bf16 tower, fp32 scorer, one request at a time | 32,768 tokens per question (state + instructions + options); 5,120 options; no truncation (0 reached) |
