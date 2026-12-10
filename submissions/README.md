@@ -1,0 +1,3 @@
+# Submissions
+
+- **[willow-4b](https://huggingface.co/OrilinZ/Willow-4B/tree/adc0a49ae78ade1bbd32dbe868fc2ccfd7dfd159)** (Text and Vision). Public v0.3 indices were 70.31 for Text and 77.05160337158499 for Vision. [Predictions, native engine and exposure disclosure](https://huggingface.co/datasets/OrilinZ/Willow-4B-Decision-Index-results/tree/aa09d894b5b7ab4c371e2933c59c3d52f2fade0d). Both panels used `willow_engine:Willow64K` on NVIDIA L20Z, two processes per GPU, shared state, 65,536 tokens, at most 1,638,400 pixels per image, temperature 1.0, BF16 backbone compute, FP32 heads and 128-query math SDPA.
