@@ -6,11 +6,11 @@ Enforces Decision Index compliance:
 - Spark / `aarch64` Triton guard (avoids broken Triton/Inductor paths on GB10)
 
 Usage with `apolinario/decision-index`:
-    PYTHONPATH="src" python -m decision_index pipeline \\
+    PYTHONPATH="submissions/herb-150m" python -m decision_index pipeline \\
       --edition 0.3 --suite-dir suite-0.3 \\
-      --engine testforge.eval.di_herb_engine:HerbEngine \\
+      --engine herb_engine:HerbEngine \\
       --option model=ericlewis/herb-150m \\
-      --option revision=6bff1d3c61164c958b8fb79771b16278b862b41 \\
+      --option revision=6bff1d3c61164c958b8fb79771b16278b7862b41 \\
       --option max_seq_len=32768 --option orders=1 \\
       --out runs/herb-150m-v1.1.4
 """
