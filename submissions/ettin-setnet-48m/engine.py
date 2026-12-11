@@ -13,6 +13,7 @@ from tokenizers import Tokenizer
 
 _THIS_DIR = Path(__file__).resolve().parent
 DEFAULT_MODEL_REPO = "msvishnu/ettin-setnet-48m"
+DEFAULT_REVISION = "8cf189c75408d053505d74ff4c110f10489f880c"
 
 
 def _load_runtime_module(m_dir: Path) -> Any:
@@ -108,6 +109,11 @@ class DecisionEngine(_BaseEngine):
             strict_no_truncate=strict_no_truncate,
             **extra,
         )
+        effective_revision = (
+            revision
+            if revision is not None
+            else (DEFAULT_REVISION if (model is None or model == DEFAULT_MODEL_REPO) else None)
+        )
         if model_dir:
             m_dir = Path(model_dir)
         elif model and Path(model).is_dir():
@@ -115,13 +121,13 @@ class DecisionEngine(_BaseEngine):
         elif model:
             from huggingface_hub import snapshot_download
 
-            m_dir = Path(snapshot_download(repo_id=model, revision=revision))
+            m_dir = Path(snapshot_download(repo_id=model, revision=effective_revision))
         elif (_THIS_DIR / "model.safetensors").exists():
             m_dir = _THIS_DIR
         else:
             from huggingface_hub import snapshot_download
 
-            m_dir = Path(snapshot_download(repo_id=DEFAULT_MODEL_REPO, revision=revision))
+            m_dir = Path(snapshot_download(repo_id=DEFAULT_MODEL_REPO, revision=effective_revision))
 
         if device is None:
             self.device = torch.device(
@@ -152,6 +158,8 @@ class DecisionEngine(_BaseEngine):
 
         tot_p = sum(p.numel() for p in self.net.parameters())
         self.provenance = {
+            "model_repo": model or DEFAULT_MODEL_REPO,
+            "revision": effective_revision,
             "served_params": tot_p,
             "context_limit_tokens": self.max_context_tokens,
             "max_options": self.max_options,
