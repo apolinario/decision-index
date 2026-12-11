@@ -1,0 +1,5 @@
+# Model submissions
+
+| Model and inference code | Public Text 0.3 | Archived run | Hardware and settings |
+|---|---:|---|---|
+| [Colibri-2B](https://huggingface.co/artinos/Colibri-2B/tree/5b8a79fed12addc8edf8ef143e45e58065ca1fd7) | [29.49](https://huggingface.co/datasets/artinos/colibri-decision-index-results/blob/25a225df9f750ade356f21aa74318bb7b87bdb11/runs/Colibri-2B/scores.json) | [Complete run](https://huggingface.co/datasets/artinos/colibri-decision-index-results/tree/25a225df9f750ade356f21aa74318bb7b87bdb11/runs/Colibri-2B) | Apple M4, 16 GB unified memory; MLX. Native BF16 marker logits, fixed rendering and option order, restricted softmax at T=1. Field evaluations reused for identical inputs. The Hub also supplies a PyTorch inference implementation. All supplied public options retained. No truncation. No unsupported public requests. [Environment](https://huggingface.co/datasets/artinos/colibri-decision-index-results/blob/25a225df9f750ade356f21aa74318bb7b87bdb11/runs/Colibri-2B/environment.json). |
