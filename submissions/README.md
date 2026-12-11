@@ -1,0 +1,5 @@
+# Model submissions
+
+| Track | Model | Model repository and revision | Public results and revision | Inference code and commit | Author Public Vision Index | Engine / kit | Hardware and settings |
+|---|---|---|---|---|---:|---|---|
+| vision | Jev-CLP-2B-v1.0 | [model](https://huggingface.co/Jev-CLP-Eval/Jev-CLP-2B-v1.0/tree/f16a91b163c14758a827adb3f93bda6bb759ad40) | [vision-scores.json](https://huggingface.co/datasets/Jev-CLP-Eval/Jev-CLP-2B-v1.0-results/blob/fc48346d68410fc9a977ece4d6ef015ad84adaef/runs/Jev-CLP-2B-v1.0/vision-scores.json) | [code](https://github.com/Nicholas-WKK/jev-clp-2b/tree/525a9b5d87fd1489a2aa4cde2efd44ce95842c50) | 71.02553180761372 | `jev_clp.engine:VisionEngine`; kit `25c6ec7b6b5f44a216c63c3a700de3a9c6d6699d` | 8 × A100-SXM4-40GB; batch 4/GPU; BF16/SDPA; min_pixels 784, max_pixels 1638400; no truncation. Code public; model and results private under Jev-CLP-Eval, with read access granted to multimodalart. Additional single-GPU serial validation and training-data disclosure in PR. |
