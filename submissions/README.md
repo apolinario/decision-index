@@ -1,0 +1,5 @@
+# Submissions
+
+| Model | Track | Public index | Complete results | Engine and kit | Hardware | Inference settings and limits |
+|---|---|---:|---|---|---|---|
+| [EttinSetNet-48M](https://huggingface.co/msvishnu/ettin-setnet-48m/tree/8cf189c75408d053505d74ff4c110f10489f880c) @ `8cf189c75408d053505d74ff4c110f10489f880c` (open weights, Apache-2.0, 48.0M params) | Text 0.3 | 13.37 | [scores.json](https://huggingface.co/datasets/msvishnu/decision-index-results/blob/0834b56d122368ec5e4ec51f6bd6e2a0b9267750/runs/ettin-setnet-48m/scores.json) ([complete run](https://huggingface.co/datasets/msvishnu/decision-index-results/tree/0834b56d122368ec5e4ec51f6bd6e2a0b9267750/runs/ettin-setnet-48m)) | `PYTHONPATH="submissions/ettin-setnet-48m"` + `--engine engine:DecisionEngine` ([`submissions/ettin-setnet-48m/engine.py`](ettin-setnet-48m/engine.py) & bundled in model repo @ `8cf189c75408d053505d74ff4c110f10489f880c`); kit `25c6ec7` (0.3 public suite) | 1 × NVIDIA Tesla T4 (16 GB) | Text only; `max_context_tokens=7999`, `strict_no_truncate=True` (strictly raises `Unsupported` > 7,999 tokens, zero truncation; 140,170 / 140,178 scoreable ok, 8 unsupported, 0 errors), `bf16` |
