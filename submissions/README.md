@@ -1,0 +1,5 @@
+# Model submissions
+
+| Model and inference code | Public Text 0.3 | Archived run | Hardware and settings |
+|---|---:|---|---|
+| [Colibri-4B](https://huggingface.co/artinos/Colibri-4B/tree/00765a8e4c66275cc5985597572478ce3282137d) | [43.40](https://huggingface.co/datasets/artinos/colibri-decision-index-results/blob/25a225df9f750ade356f21aa74318bb7b87bdb11/runs/Colibri-4B/scores.json) | [Complete run](https://huggingface.co/datasets/artinos/colibri-decision-index-results/tree/25a225df9f750ade356f21aa74318bb7b87bdb11/runs/Colibri-4B) | NVIDIA L40S, Modal; evaluation began on one GPU, then two disjoint work queues. BF16 native Clef typed scoring at T=1; one field per forward. Field evaluations reused for identical inputs. Native text fields must be nonempty; maximum encoded length 8192 tokens. Unsupported fields refuse the whole request. No truncation. [Environment](https://huggingface.co/datasets/artinos/colibri-decision-index-results/blob/25a225df9f750ade356f21aa74318bb7b87bdb11/runs/Colibri-4B/environment.json). |
