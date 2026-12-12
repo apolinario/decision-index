@@ -1,0 +1,5 @@
+# Model submissions
+
+| Model | Edition | Decision Index | Complete results | Engine / commit | Hardware | Declared limits |
+|---|---|---:|---|---|---|---|
+| [AFM Juri Lite 32M](https://huggingface.co/Aneurologic/afm-juri-lite-32m/tree/868f6abff569cb5d044de07be9296b9c1b4ddfac) | 0.3 | 34.48 | [scores.json](https://huggingface.co/datasets/Aneurologic/afm-juri-lite-32m-decision-index-0.3-run/blob/6683ab21ccb6cb6c82cda21e90d8734a9462b812/runs/afm-juri-lite-32m/scores.json) | `decision_index_engine:AfmJuriEngine`, shipped in the model repo (adapter over the repo's `juri.py`, sha256 `b0c9f572d3b84f4d9962718e8201951d876283979045942ecbb4fbe0eb319226`); run on model commit `1ffa7902b5b8f0c3906150dc4358b28b7b4355f4` (the later commit only adds the adapter file); kit `9eb2dbe2a358004c8782c66e40a83ac07b953fec`; torch 2.6.0+cu124; fp32, no CUDA graph, no sampling, one forward pass per request | 1x NVIDIA L40S | 8,192 tokens per question, nothing truncated, no option dropped; 8 unsupported requests in the scoreable set; question types other than `choice` with criteria and `noul` are refused |
