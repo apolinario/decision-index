@@ -1,0 +1,3 @@
+# Submissions
+
+- [SearchOne-27b v2](https://huggingface.co/jun-axi-2024/SearchOne-27b-v2/tree/76e6181402c3ab6ab69ab7c9b650cacf16697922) | Text Public 0.3 **71.70** | [Complete results](https://huggingface.co/datasets/jun-axi-2024/SearchOne-27b-v2-JDI-results/blob/b6b6082841bb87b9b5d02e3dec905cfafedc997e/runs/SearchOne-27b-v2/scores.json) | QevEngine at the model revision, 8 independent H200 replicas, BF16, debias=1 | [Settings and capacity](https://huggingface.co/datasets/jun-axi-2024/SearchOne-27b-v2-JDI-results/blob/b6b6082841bb87b9b5d02e3dec905cfafedc997e/runs/SearchOne-27b-v2/environment.json)
