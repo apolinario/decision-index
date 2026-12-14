@@ -1,0 +1,1 @@
+H2O-Lightning-27B v2.0 (https://huggingface.co/h2oai/h2o-lightning-27b/tree/v2.0): text 70.92, vision 76.79. Results: https://huggingface.co/datasets/h2oai/h2o-lightning-27b-decision-index/tree/v2.0. Kit f8552a13, http engine (text) and decide engine (vision) against the model's run_decision_index.sh server.
