@@ -1,0 +1,11 @@
+# Saif 27B r3
+
+**Saif 27B r3** is a typed-decision model: Apache-2.0 throughout. It takes a **state** (an email, ticket, invoice, chat log, agent trace or tabular row) plus one or more **questions** (`choice` or `noul`) and returns calibrated probabilities for every option in a single forward pass. It never generates text. It is the product of advanced merging techniques applied to several independently trained decision models — task-vector extrapolation that amplifies the combined contribution of all sources beyond simple averaging; every upstream model is Apache-2.0 and credited in the model repository's NOTICE. Base: Qwen/Qwen3.8-27B.
+
+Decision Index 0.3 public run **78.25** (raw 83.21), 140178 scored requests, complete=true, 0 unsupported.
+
+- Model: [GyrTech/saif-27b-r3](https://huggingface.co/GyrTech/saif-27b-r3/tree/c8b377af77c25c41066e884f2153db18ffa227d9)
+- Results: [GyrTechnology/decision-index-results](https://huggingface.co/datasets/GyrTechnology/decision-index-results) path `runs/saif-27b-r3`; [scores.json](https://huggingface.co/datasets/GyrTechnology/decision-index-results/blob/1dd0325a13672f9aac198881011ae86fa1b26186/runs/saif-27b-r3/scores.json); [provenance](https://huggingface.co/datasets/GyrTechnology/decision-index-results/blob/1dd0325a13672f9aac198881011ae86fa1b26186/runs/saif-27b-r3/run-provenance.json)
+- Engine: `saif_di_panel_engine:Qwen35SoupEngine` (`engine/saif_di_panel_engine.py` sha256 `188fc3fe84fbd542a8ae2329c46a22cfa2fd40549829d8e479cd13233ff9db7d`), shipped in the model repository; stock kit prompt rendering with single-token option codes (A..; noul behind A/B); full-attention layers noncausal/bidirectional, GDN linear-attention layers recurrent; last-position code log-probs, softmax over used codes; one batched forward per equal-prompt-length group within a row; no prefix caching; no truncation (over-limit refused); no generation; one process; torch 2.8.0+cu128; transformers 5.17.0; bf16; no calibration, no test fitting.
+- Runtime: torch 2.8.0+cu128, transformers 5.17.0; kit commit `25c6ec7b6b5f44a216c63c3a700de3a9c6d6699d`; frozen corpus sha256 `e6b3ce7dd38c20aabcacba9505e2a8964aa87f48e17da1702b92aaf37714c9a4`.
+- Hardware: 1 x NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition (96 GB); request latency median 140.9 ms, mean 400.7 ms, p95 1346.9 ms (in-process wall time, 140178 ok requests).
