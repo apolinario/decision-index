@@ -1,0 +1,20 @@
+# Model submissions
+
+<!-- if-yfxj-27b-v4-32b-v2-58b-v2 -->
+## IF-YFXJ Text submissions
+
+| Model | Public Skill | Raw | Scored requests answered | Result artifacts |
+| --- | ---: | ---: | ---: | --- |
+| [IF-YFXJ-27B-v4](https://huggingface.co/peng12345/IF-YFXJ-27B-v4/tree/b198fc66c61bed69c864f35243352eb4e596d904) | 74.33 | 80.42 | 140,178 / 140,178 | [Scores](https://huggingface.co/datasets/peng12345/IF-YFXJ-27B-v4-decision-index-results/blob/6aac504e5c9bfcb533cb4d9000cd9e603e3408b6/runs/IF-YFXJ-27B-v4/scores.json) · [Run](https://huggingface.co/datasets/peng12345/IF-YFXJ-27B-v4-decision-index-results/tree/6aac504e5c9bfcb533cb4d9000cd9e603e3408b6/runs/IF-YFXJ-27B-v4) |
+| [IF-YFXJ-32B-v2](https://huggingface.co/peng12345/IF-YFXJ-32B-v2/tree/ee1b7f7c7680d599e32be8d3b89f6572fb2c093d) | 73.32 | 79.61 | 140,167 / 140,178 | [Scores](https://huggingface.co/datasets/peng12345/IF-YFXJ-32B-v2-decision-index-results/blob/84d2d42fe29b9c4e357f6fb9579a7f125fbc7a8b/runs/IF-YFXJ-32B-v2/scores.json) · [Run](https://huggingface.co/datasets/peng12345/IF-YFXJ-32B-v2-decision-index-results/tree/84d2d42fe29b9c4e357f6fb9579a7f125fbc7a8b/runs/IF-YFXJ-32B-v2) |
+| [IF-YFXJ-58B-v2](https://huggingface.co/peng12345/IF-YFXJ-58B-v2/tree/8a345e988bf186a40f4c5cd5830bff06b318d2c6) | 75.35 | 81.09 | 140,167 / 140,178 | [Scores](https://huggingface.co/datasets/peng12345/IF-YFXJ-58B-v2-decision-index-results/blob/b9684c219046e9d4efdf001def8f3377da737ff3/runs/IF-YFXJ-58B-v2/scores.json) · [Run](https://huggingface.co/datasets/peng12345/IF-YFXJ-58B-v2-decision-index-results/tree/b9684c219046e9d4efdf001def8f3377da737ff3/runs/IF-YFXJ-58B-v2) |
+
+These are complete Text Public 0.3 runs using the SystemOne HTTP engine from the [pinned official evaluation kit](https://github.com/apolinario/decision-index/tree/25c6ec7b6b5f44a216c63c3a700de3a9c6d6699d). Each run contains 140,620 requests and covers the 140,178 requests in the official scoring scope.
+
+- **27B-v4** uses a BF16 Qwen3.8-27B backbone, vLLM 0.31.0, bidirectional prompt attention, and a 255-option decision head. The published run resumed from 2,351 validated responses, with four serial streams on A800-SXM4-80GB replicas for the remaining requests. Prefix caching, chunked prefill, and the optional none-of-the-above check were disabled. The context limit is 32,768 tokens. The run recorded zero unsupported requests. A 10% public subset informed selection of the checkpoint fusion weights.
+- **32B-v2** is the released Gemma 4 31B checkpoint formed from equal parameter weights of Sieve-31B-v4 and a Gemma v17 decision fine-tune. Its BF16 backbone uses packed attention and an independent FP32 255-option readout. Three A800-SXM4-80GB replicas served one serial stream each. Official question groups were kept on one replica. The service allows 32,768 tokens and a 4 MiB request body. This checkpoint was selected from four preset fusions evaluated on the public suite.
+- **58B-v2** sends each request to the bundled 27B-v4 and 32B-v2 models concurrently, on separate GPUs. It averages their probabilities with fixed 50/50 weights using the supplied option IDs. Six pairs of A800-SXM4-80GB GPUs served one serial stream each. Official question groups were kept on one pair. Each member has a 32,768-token context limit and the gateway accepts up to 4 MiB per request.
+
+PyTorch 2.13.0+cu130 and Transformers 5.17.0 were used for the model runtimes. The 32B-v2 and 58B-v2 HTTP runners used a 1,800-second request timeout. Each of those runs recorded 403 explicit capacity responses across all requests, including 11 in the official scoring scope. The runners submitted the original requests.
+
+The submitted 58B-v2 run was collected end to end through the published two-GPU deployment. The replay check on 64 requests found probability differences across 27B replicas. We then evaluated all 140,620 requests through both members. [Replay and full-run record](https://huggingface.co/datasets/peng12345/IF-YFXJ-58B-v2-decision-index-results/blob/b9684c219046e9d4efdf001def8f3377da737ff3/runs/IF-YFXJ-58B-v2/reproduction.json)
