@@ -1,0 +1,5 @@
+# Model submissions
+
+| Model | Model repository | Results | Engine and kit | Hardware | Inference settings |
+| --- | --- | --- | --- | --- | --- |
+| Boole 4B | [wshobson/Boole-4B](https://huggingface.co/wshobson/Boole-4B/tree/db378b1d551ef74b250a0c1c83467237919e5e08) at `db378b1d` (open weights, Apache-2.0) | Public index 66.27. [scores.json](https://huggingface.co/datasets/wshobson/boole-decision-index-results/blob/1e55189ac4de0e3fdca6974ac9d7ed7bf6a51388/runs/boole-4b/scores.json) in [wshobson/boole-decision-index-results, runs/boole-4b](https://huggingface.co/datasets/wshobson/boole-decision-index-results/tree/1e55189ac4de0e3fdca6974ac9d7ed7bf6a51388/runs/boole-4b) | engine `eval.engine:BooleEngine` from the folder [`inference/`](https://huggingface.co/wshobson/Boole-4B/tree/db378b1d551ef74b250a0c1c83467237919e5e08/inference) of the model repository, kit commit 25c6ec7b | NVIDIA DGX Spark (GB10) | bfloat16 weights, attention in both directions, float32 readout, one forward pass per question, limit of 32,768 tokens per question, temperatures from `calibration.json`, no sampling |
