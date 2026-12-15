@@ -1,0 +1,5 @@
+# Model submissions
+
+| Model | Model repository | Complete results | Engine / commit | Hardware | Inference settings | Public index | Checks |
+|---|---|---|---|---|---|---|---|
+| APUS Reflex 2.2 Loop | [Model and runtime](https://huggingface.co/gump2049/APUS-Reflex-2.2-Loop/tree/220dda7754b2af4087eb1d4b710ffaf7ffae0fa1) | [Run](https://huggingface.co/datasets/gump2049/APUS-Reflex-2.2-Loop-Eval/tree/55b272ca4f148336022b87e3182e4e15d83017d6/runs/APUS-Reflex-2.2-Loop-27B) | HTTP /v1/systemone, [kit 25c6ec7](https://github.com/apolinario/decision-index/tree/25c6ec7b6b5f44a216c63c3a700de3a9c6d6699d) | 1× RTX PRO 6000 | BF16, passes=3, tau_loop=0.15, min_margin_gain=0.10, [settings](https://huggingface.co/datasets/gump2049/APUS-Reflex-2.2-Loop-Eval/blob/55b272ca4f148336022b87e3182e4e15d83017d6/runs/APUS-Reflex-2.2-Loop-27B/environment.public.json) | 74.01 | 140,178 scored, [scores](https://huggingface.co/datasets/gump2049/APUS-Reflex-2.2-Loop-Eval/blob/55b272ca4f148336022b87e3182e4e15d83017d6/runs/APUS-Reflex-2.2-Loop-27B/scores.json) |
