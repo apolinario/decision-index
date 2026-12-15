@@ -1,9 +1,9 @@
 # SingVL S1 27B
 
-- Panels: Decision Index 0.3 public Text and Vision.
-- [Model and native inference engine](https://huggingface.co/inclusionAI/SingVL_S1_27B/tree/70b27f6f80e7566a74ecae8a0470854dae9f77f3)
-- [Run both panels and rescore predictions](https://huggingface.co/datasets/echoxvf/SingVL_S1_27B-DI-results/tree/2b885a33024c1ad0147400ad9bfa54f532a6aa07)
-- [Decision Index kit](https://github.com/apolinario/decision-index/tree/f5a6e4fd85fed05e77878dfc4966d0568bfb45ec)
-- Native engine `inference.engine:D3Engine`, BF16, prefix-bidirectional full attention, causal Gated DeltaNet, KV cache disabled. Vision uses `image_max_pixels=2359296`. Public inference used Scheme1 v2 with 16 independent PPU-ZW810E replicas, each serving one request at a time. The observed maximum was 2,359,296 pixels / 2,304 image tokens per image.
-- All 12,210 Vision requests completed successfully. The official scorer reports 84.5116.
-- All 140,178 Text requests completed successfully. The official scorer reports 75.76. [Text predictions and official score](https://huggingface.co/datasets/echoxvf/SingVL_S1_27B-DI-results/tree/2b885a33024c1ad0147400ad9bfa54f532a6aa07/runs/text).
+Please evaluate SingVL S1 27B on Text and Vision using the unchanged [SingVL S1 4B adapter from #436](https://huggingface.co/inclusionAI/SingVL_S1_4B/tree/dd9fcbe2412068def01666b1d1a443e412f11214/inference) with [27B weights](https://huggingface.co/inclusionAI/SingVL_S1_27B/tree/70b27f6f80e7566a74ecae8a0470854dae9f77f3). The [evaluation release](https://huggingface.co/datasets/echoxvf/SingVL_S1_27B-DI-results/tree/4acc2614271a83e20c6908d19ab76bbf6a80c4c0) bundles the adapter and the public predictions.
+
+Use `inference.engine:D3Engine` from the evaluation release with its defaults for both panels. Pass the absolute 27B checkpoint path, `device=cuda:0` and the suite's `image_root` for relative references. The engine uses BF16, prefix-bidirectional full attention, causal Gated DeltaNet and no KV cache. It batches questions within each Text request up to 65,536 padded tokens.
+
+The original public runs used Scheme1 v2 on 16 PPU-ZW810E replicas with PyTorch 2.9.0 and Transformers 5.2.0. [Text](https://huggingface.co/datasets/echoxvf/SingVL_S1_27B-DI-results/tree/4acc2614271a83e20c6908d19ab76bbf6a80c4c0/runs/text) scored 75.76 on 140,178 requests. [Vision](https://huggingface.co/datasets/echoxvf/SingVL_S1_27B-DI-results/tree/4acc2614271a83e20c6908d19ab76bbf6a80c4c0/runs/vision) scored 84.5116 on 12,210 requests. The [original Vision run settings](https://huggingface.co/datasets/echoxvf/SingVL_S1_27B-DI-results/blob/4acc2614271a83e20c6908d19ab76bbf6a80c4c0/runs/vision/environment.json) used different image preprocessing. These scores predate the adapter update.
+
+See the [evaluation guide](https://huggingface.co/datasets/echoxvf/SingVL_S1_27B-DI-results/blob/4acc2614271a83e20c6908d19ab76bbf6a80c4c0/README.md) for the [pinned Decision Index kit](https://github.com/apolinario/decision-index/tree/f5a6e4fd85fed05e77878dfc4966d0568bfb45ec), suite preparation and rescoring.
