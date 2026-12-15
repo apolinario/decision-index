@@ -1,0 +1,7 @@
+# Submissions
+
+One row per submission to the leaderboard, as described in the [README](../README.md#submitting-a-model-to-the-leaderboard) and [docs/vision.md](../docs/vision.md#submitting).
+
+| Model | Board | Model repo | Results | Engine and settings | Hardware |
+|---|---|---|---|---|---|
+| **Xing-VL2.0-Decision-20261215** (27B, XingChen-AGI Team) | **vision** | [XingChen-AGI/Xing-VL2.0-Decision-20261215](https://huggingface.co/XingChen-AGI/Xing-VL2.0-Decision-20261215/tree/ed9a31c35389ddf3c3b3e3fdf5436c8ec5407827) (Apache-2.0) | [Run](https://huggingface.co/datasets/XingChen-AGI/decision-index-vision-results/tree/30aacc49a95c1490951bb7ce2f5d7a07aa118523/runs/vision-xing-vl2.0-decision-20261215) · [Scores](https://huggingface.co/datasets/XingChen-AGI/decision-index-vision-results/blob/30aacc49a95c1490951bb7ce2f5d7a07aa118523/runs/vision-xing-vl2.0-decision-20261215/vision-scores.json) · [Predictions](https://huggingface.co/datasets/XingChen-AGI/decision-index-vision-results/resolve/30aacc49a95c1490951bb7ce2f5d7a07aa118523/runs/vision-xing-vl2.0-decision-20261215/results.jsonl) · Vision 0.3 **83.8415**, 12,210/12,210 | `xing_decision_engine:XingDecisionEngine`, `checkpoint=<model directory>`, bundled OCR, BF16, one request per worker, `--workers 1 --chunk 16`. Up to 4 images, 1–255 choices and 32,768 tokens. Native aspect ratio, small-image upscaling, 1,638,400 pixels maximum per image. [Kit](https://github.com/apolinario/decision-index/tree/25c6ec7b6b5f44a216c63c3a700de3a9c6d6699d) | 5 nodes × 8 A800 80 GB, one GPU per worker |
