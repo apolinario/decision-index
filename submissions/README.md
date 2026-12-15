@@ -1,0 +1,5 @@
+# Submissions
+
+| Board | Model | Hub repo | Results | Engine and options | Kit commit | Hardware | Resolution | Declared limits |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **vision** | JDI Decision 1.6 (27B) | [Model](https://huggingface.co/JoyIndustrial/JDI-Decision-V1.6/tree/e35ed697fb61d75a7b0b96607e69c66575711670) · [Reproduction](https://huggingface.co/JoyIndustrial/JDI-Decision-V1.6/blob/e35ed697fb61d75a7b0b96607e69c66575711670/REPRODUCE.md) | [Run](https://huggingface.co/datasets/JoyIndustrial/JDI-Decision-V1.6/tree/92af5943877b1cb68daa63a5065595d28ebbaaa2/runs/vision-ppocrv6) (85.0962, 12,210/12,210) | `reproduction.vision_engine:JDIVision`, `model=.`, `ocr_root=./ocr-models`, `device=cuda:0`, `ocr_device=gpu:0`, `parallel=false` for replay order, `parallel=true` for the verified optimized path, online PP-OCRv6 medium | [Rescore](https://github.com/apolinario/decision-index/tree/f5a6e4fd85fed05e77878dfc4966d0568bfb45ec) | 2 × NVIDIA H200, BF16, one replica per GPU, batch 1 | Native up to 1,638,400 pixels per image, measured peak 1,638,400 | One multiple-choice question per request, up to four images, 2 observed at most |
