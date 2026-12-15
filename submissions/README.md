@@ -1,0 +1,5 @@
+# Model submissions
+
+| Model | Edition | Decision Index | Complete results | Engine / commit | Hardware & settings | Declared limits |
+|---|---|---|---|---|---|---|
+| [Kestrel 150M](https://huggingface.co/ericlewis/kestrel-150m/tree/8d72f7fc595791d93709f465dfee811b87dd2eda) @ `8d72f7fc` (open weights, Apache-2.0) | 0.3 | 49.20 | [scores.json](https://huggingface.co/datasets/ericlewis/kestrel-decision-index-results/blob/d478624f8de6df46e9a876e8d5cef117aeae906b/runs/kestrel-150m-v1/scores.json) ([complete run](https://huggingface.co/datasets/ericlewis/kestrel-decision-index-results/tree/d478624f8de6df46e9a876e8d5cef117aeae906b/runs/kestrel-150m-v1)) | `kestrel_engine:KestrelEngine` @ `8d72f7fc`; kit `0.3` | 8x NVIDIA RTX 5090 (1 GPU/process shard); bf16 backbone + fp32 `HerbRRecurrentHead` (`T=2`) & gated `StateCosineResidualHead`, `orders=1`, zero-bias `calib.json` (`choice T=1.0`, `noul T=2.8, b=0.0`) | Text only; 32,768 max input tokens (`on_overflow="error"`, no truncation; run totals: 140,603 ok, 17 unsupported, 0 errors across 140,620 total requests; 140,178 post-exclusion scored-suite requests, `complete: true`) |
