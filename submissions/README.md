@@ -1,0 +1,5 @@
+# Model submissions
+
+| Model | Model repository | Complete results | Engine / commit | Hardware | Inference settings | Public index | Checks |
+|---|---|---|---|---|---|---|---|
+| APUS Reflex 2.2 Think | [Model and engine](https://huggingface.co/gump2049/APUS-Reflex-2.2-Think/tree/9c975335dfd8d0b332885bafd0a498b3076a94c1) | [Run](https://huggingface.co/datasets/gump2049/APUS-Reflex-2.2-Think-Eval/tree/a7e90601da040f1deae3fa985a7a64c4d820b58c/runs/APUS-Reflex2.2-Think-M10) | di_engine:ThinkM10Engine, [kit 25c6ec7](https://github.com/apolinario/decision-index/tree/25c6ec7b6b5f44a216c63c3a700de3a9c6d6699d) | 1× RTX PRO 6000 | BF16, leaderboard_fast, 65,536 token context, [settings](https://huggingface.co/datasets/gump2049/APUS-Reflex-2.2-Think-Eval/blob/a7e90601da040f1deae3fa985a7a64c4d820b58c/runs/APUS-Reflex2.2-Think-M10/environment.json) | 74.45 | 140,178 scored, [scores](https://huggingface.co/datasets/gump2049/APUS-Reflex-2.2-Think-Eval/blob/a7e90601da040f1deae3fa985a7a64c4d820b58c/runs/APUS-Reflex2.2-Think-M10/scores.json) |
