@@ -1,0 +1,5 @@
+# Model submissions
+
+| Model | Edition | Decision Index | Complete results | Engine / commit | Hardware & settings | Declared limits |
+|---|---|---:|---|---|---|---|
+| [Herb-R 150M v1](https://huggingface.co/ericlewis/herb-r-150m/tree/d613fadaf50c4d598cf3167a6d1afd9020810023) @ `d613fada` (open weights, Apache-2.0) | 0.3 | 49.17 | [scores.json](https://huggingface.co/datasets/ericlewis/herb-150m-decision-index-results/blob/56e6e4eebe61aeeda218bf77c968390c855a345d/runs/herb-r-150m-v1/scores.json) ([complete run](https://huggingface.co/datasets/ericlewis/herb-150m-decision-index-results/tree/56e6e4eebe61aeeda218bf77c968390c855a345d/runs/herb-r-150m-v1)) | `herb_r_engine:HerbREngine` @ `d613fada`; kit `25c6ec7` (0.3) | 8x NVIDIA RTX 5090 (1 GPU/process shard); bf16 backbone + fp32 `HerbRRecurrentHead` (`T=2`) & dual readout, `orders=1`, zero-bias `calib.json` (`choice T=0.95`, `noul T=2.8, b=0.0`) | Text only; 32,768 max input tokens (`on_overflow="error"`, no truncation; run totals: 140,603 ok, 17 unsupported, 0 errors across 140,620 total requests; 140,178 post-exclusion scored-suite requests, `complete: true`) |
