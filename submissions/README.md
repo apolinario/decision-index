@@ -1,6 +1,6 @@
 # SingVL S1 27B
 
-Please evaluate SingVL S1 27B on Text and Vision using the unchanged [SingVL S1 4B adapter from #436](https://huggingface.co/inclusionAI/SingVL_S1_4B/tree/dd9fcbe2412068def01666b1d1a443e412f11214/inference) with [27B weights](https://huggingface.co/inclusionAI/SingVL_S1_27B/tree/0987fe2146768fc0532450a447825fb4b087bd3a). The [evaluation release](https://huggingface.co/datasets/echoxvf/SingVL_S1_27B-DI-results/tree/ced7ce0232967486f5fb47061e25158c186dc188) bundles the adapter and the public predictions.
+Please evaluate [SingVL S1 27B](https://huggingface.co/inclusionAI/SingVL_S1_27B/tree/0987fe2146768fc0532450a447825fb4b087bd3a) on Text and Vision. The [evaluation release](https://huggingface.co/datasets/echoxvf/SingVL_S1_27B-DI-results/tree/ced7ce0232967486f5fb47061e25158c186dc188) includes the inference code and public predictions.
 
 Use `inference.engine:D3Engine` from the evaluation release with its defaults for both panels. Pass the absolute 27B checkpoint path, `device=cuda:0` and the suite's `image_root` for relative references. The engine uses BF16, prefix-bidirectional full attention, causal Gated DeltaNet and no KV cache. It batches questions within each Text request up to 65,536 padded tokens.
 
