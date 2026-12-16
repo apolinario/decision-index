@@ -1,9 +1,17 @@
 # SingVL S1 27B · Decision Index 0.3 Text
 
-Please evaluate [SingVL S1 27B](https://huggingface.co/inclusionAI/SingVL_S1_27B/tree/0987fe2146768fc0532450a447825fb4b087bd3a) on the **Text** board. The Decision Index 0.3 public Text score is **75.76** across 140,178 successful requests.
+Please evaluate SingVL S1 27B on the private Text suite with the **65,536-token batched predictor**. The published model revision includes the weights and the native Decision Index adapter.
 
-[Public results](https://huggingface.co/datasets/echoxvf/SingVL_S1_27B-DI-results/tree/ced7ce0232967486f5fb47061e25158c186dc188/runs/text) · [Scores](https://huggingface.co/datasets/echoxvf/SingVL_S1_27B-DI-results/blob/ced7ce0232967486f5fb47061e25158c186dc188/runs/text/scores.json) · [Run settings](https://huggingface.co/datasets/echoxvf/SingVL_S1_27B-DI-results/blob/ced7ce0232967486f5fb47061e25158c186dc188/runs/text/environment.json) · [Inference code](https://huggingface.co/datasets/echoxvf/SingVL_S1_27B-DI-results/tree/ced7ce0232967486f5fb47061e25158c186dc188/inference) · [Decision Index kit](https://github.com/apolinario/decision-index/tree/f5a6e4fd85fed05e77878dfc4966d0568bfb45ec)
+| Panel | Public index | Successful requests | Official scorer output |
+| --- | ---: | ---: | --- |
+| [Text](https://huggingface.co/datasets/echoxvf/SingVL_S1_27B-DI-results/tree/3c475d8921998cff92239759ddb66bed7b5aa80f/runs/text) | **75.76** | 140,178 / 140,178 | [scores.json](https://huggingface.co/datasets/echoxvf/SingVL_S1_27B-DI-results/blob/3c475d8921998cff92239759ddb66bed7b5aa80f/runs/text/scores.json) |
 
-The public run used Scheme1 v2 on 16 PPU-ZW810E devices with PyTorch 2.9.0 and Transformers 5.2.0. It scored each question independently with a 65,536-token limit, temperature 1 and the original option order.
+- Download [inclusionAI/SingVL_S1_27B at 4e42b47](https://huggingface.co/inclusionAI/SingVL_S1_27B/tree/4e42b47570d43d46cb45b5e1e5f11a3caa2c8920). The native engine [`inference.engine:D3Engine`](https://huggingface.co/inclusionAI/SingVL_S1_27B/blob/4e42b47570d43d46cb45b5e1e5f11a3caa2c8920/inference/engine.py) calls [`SingVLS1.predict`](https://huggingface.co/inclusionAI/SingVL_S1_27B/blob/4e42b47570d43d46cb45b5e1e5f11a3caa2c8920/inference/model.py). It uses BF16, prefix-bidirectional full attention, causal Gated DeltaNet and no KV cache.
+- The [public results](https://huggingface.co/datasets/echoxvf/SingVL_S1_27B-DI-results/tree/3c475d8921998cff92239759ddb66bed7b5aa80f/runs/text) contain complete per-request predictions, run settings and scorer outputs for [Decision Index 0.3](https://github.com/apolinario/decision-index/tree/f5a6e4fd85fed05e77878dfc4966d0568bfb45ec).
+- The public Text run used Scheme1 v2 on 16 independent PPU-ZW810E workers with PyTorch 2.9.0 and Transformers 5.2.0. It ran one forward pass per question with the original candidate order and temperature 1.
+- For multi-question text requests, the native predictor builds a separate prompt for each question, sorts the prompts by length and batches them within the request. Each forward pass uses up to 65,536 padded tokens. Each answer is read from its own last valid input token. Single-question requests use one forward pass.
+- Input limits are 65,536 tokens per prompt and 256 candidates per choice question. Oversized inputs raise `Unsupported`.
 
-For evaluation, use `inference.engine:D3Engine` from the linked release with BF16, bidirectional full attention, causal Gated DeltaNet and KV caching disabled. The engine batches independent questions from the same request with a budget of 65,536 padded tokens.
+The public Text run averaged 785.5 ms per request on PPU, with a median of 229.9 ms and P80 of 499.6 ms. Please report the private score and measure latency on a single RTX PRO 6000.
+
+[Reproduction guide](https://huggingface.co/inclusionAI/SingVL_S1_27B/blob/4e42b47570d43d46cb45b5e1e5f11a3caa2c8920/inference/DECISION_INDEX.md)
