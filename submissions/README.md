@@ -1,0 +1,3 @@
+# Submissions
+
+- [xiaoyi-searchjev-27b v1](https://huggingface.co/jun-axi-2024/xiaoyi-searchjev-27b-v1/tree/f994a9dc5158bff498715224a60f77e941e17d5a) | Text Public 0.3 **72.76** | [Complete results](https://huggingface.co/datasets/jun-axi-2024/xiaoyi-searchjev-27b-v1-JDI-results/blob/68e35592624360b37f985da06230a15f2acd5666/runs/xiaoyi-searchjev-27b-v1/scores.json) | QevEngine, 3 H200 GPUs, 8 logical shards, BF16, debias=1 | [Settings and capacity](https://huggingface.co/datasets/jun-axi-2024/xiaoyi-searchjev-27b-v1-JDI-results/blob/68e35592624360b37f985da06230a15f2acd5666/runs/xiaoyi-searchjev-27b-v1/environment.json)
