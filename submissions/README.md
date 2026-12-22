@@ -1,0 +1,3 @@
+# Decision Index submissions
+
+- **[概率喵 (ProbNya-4B)](https://huggingface.co/pipazi/ProbNya-4B)** · Text · Public 0.3 **55.95** · [Run](https://huggingface.co/datasets/pipazi/ProbNya-4B-results/tree/main/runs/ProbNya-4B) · [Public scores](https://huggingface.co/datasets/pipazi/ProbNya-4B-results/blob/main/runs/ProbNya-4B/index.json) · [HTTP engine @ 25c6ec7](https://github.com/apolinario/decision-index/tree/25c6ec7b6b5f44a216c63c3a700de3a9c6d6699d) · 1× NVIDIA A40 46 GB, 16 clients, BF16, vLLM 0.33.0, bidirectional prompt attention, no thinking, 65,536 tokens, 26 options per pass, all temperatures 1.0, prefix caching and chunked prefill off. [Inference settings and example request](https://huggingface.co/pipazi/ProbNya-4B#running-the-model).
