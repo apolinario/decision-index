@@ -1,0 +1,5 @@
+# Model submissions
+
+| Model | Model repository | Complete public results | Engine / hardware / settings |
+|---|---|---|---|
+| Zeppelin v1 | [zils-ai/zeppelin-v1](https://huggingface.co/zils-ai/zeppelin-v1/tree/e81cfe85790489132f2ab2530a414e8df0eb10f5) | [Decision Index 0.3 scores.json](https://huggingface.co/datasets/zils-ai/zeppelin-v1-results/blob/ff48c15886d10c69cae40570661e36b984c56f5c/runs/zeppelin-v1/scores.json) | REAX Engine from `reaxlabs/reax-engine@e953c57ea34aa9b5b6384d94741e3d712938c9a3` (`engine/` in the model repo, MIT, with an 8-line `model.json` temperature hook in `qwen35.py`): in-process `reax14_engine:Reax14Engine`, options `config=config.json`, `model=/model`, `PYTORCH_ALLOC_CONF=expandable_segments:True`; kit `25c6ec7b6b5f44a216c63c3a700de3a9c6d6699d`; public run on 1 x NVIDIA RTX PRO 6000 Blackwell 96 GB per process (4 disjoint shards merged); three parts, 50/50 cross-family linear probability average (`0.25 part-k78` NVFP4 + `0.25 part-soup` NVFP4 from `decisionmodels/REAX-1.5-Pro@7ac4211f`, `0.50 zils-ai/z3-weekly@1eec8d67` FP8); all three parts on every request, no early exit, no test-time augmentation; compact results. |
