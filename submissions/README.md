@@ -1,0 +1,5 @@
+# Model submissions
+
+| Model | Boards / public index | Results | Inference code | Hardware | Inference settings |
+|---|---|---|---|---|---|
+| [WeText-Decision-v1](https://huggingface.co/fushh7/WeText-Decision-v1/tree/a8e1d7fda829078c4815f9395bcf51b8748bf303) (public, ungated) | Text only: **71.98** (raw 78.69, breadth 71.47); public 0.3, complete | [Text scores](https://huggingface.co/datasets/fushh7/WeText-Decision-v1-DecisionIndex-Results/blob/1deceb3f27e42df0d758b6f5133d8f17c71af3fc/runs/wetext-decision-v1-text-0.3/scores.json) · [Run artifacts](https://huggingface.co/datasets/fushh7/WeText-Decision-v1-DecisionIndex-Results/tree/1deceb3f27e42df0d758b6f5133d8f17c71af3fc/runs/wetext-decision-v1-text-0.3) | Evaluated: `inference_loop:LoopDecision.predict`. Published kit adapter: `wetext_engine:WeTextEngine` at `a8e1d7f`. Scorer: `f8552a1`. | 8 × NVIDIA A800-SXM4-80GB, one independent replica per GPU | D3 prompt, BF16 backbone, SDPA, noncausal full attention, last-position FP32 readout, temperature 1.0, batch size 1. Text blocks `[24,36)` and `[36,48)` each run twice with alphas `[1.0, 0.25]`. Up to 255 alternatives; no truncation, generation, or OCR. |
