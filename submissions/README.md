@@ -1,0 +1,12 @@
+# Submissions
+
+| Model | Public index | Results | Engine | Hardware | Settings and limits |
+|---|---:|---|---|---|---|
+| **Vision — [LingDT-Decision-VL-1.1-4B](https://huggingface.co/antdigital-decision-eval/LingDT-Decision-VL-1.0-4B/tree/e6e38c068b820d45786fe14e9032729b156e4d26)** by Ant Digital Technologies, based on Qwen3.5-4B | **76.15577873355484** | [Vision 0.3 run](https://huggingface.co/datasets/antdigital-decision-eval/LingDT-Decision-VL-1.0-4B-vision-results/tree/8015a6576c835ed91c7f148632d034e58f6989f5/runs/LingDT-Decision-VL-1.1-4B-vision) · [Scores](https://huggingface.co/datasets/antdigital-decision-eval/LingDT-Decision-VL-1.0-4B-vision-results/blob/8015a6576c835ed91c7f148632d034e58f6989f5/runs/LingDT-Decision-VL-1.1-4B-vision/vision-scores.json) · [Environment](https://huggingface.co/datasets/antdigital-decision-eval/LingDT-Decision-VL-1.0-4B-vision-results/blob/8015a6576c835ed91c7f148632d034e58f6989f5/runs/LingDT-Decision-VL-1.1-4B-vision/environment.json) | `inference.engine:LingDTVisionEngine` with `model_path=$MODEL_DIR` and `max_pixels=1638400`. [Decision Index kit](https://github.com/apolinario/decision-index/commit/25c6ec7b6b5f44a216c63c3a700de3a9c6d6699d) at `25c6ec7b6b5f44a216c63c3a700de3a9c6d6699d`. | 1 × NVIDIA H20-3e, PyTorch 2.8.0+cu128, BF16 backbone, FP32 Court head | One worker, batch size 1, runner chunk 64. One single-choice question and 1–4 ordered images. Native resolution capped at 1,638,400 pixels per image. No truncation. [Reproduction guide](https://huggingface.co/antdigital-decision-eval/LingDT-Decision-VL-1.0-4B/blob/e6e38c068b820d45786fe14e9032729b156e4d26/evaluation/REPRODUCE.md) |
+
+All 12,210 requests across 11 benchmarks succeeded. The official scorer reported `complete: true` and `missing_rows: 0`. Rescoring the saved predictions reproduced the score file byte for byte.
+
+Both private Hugging Face repositories retain their original 1.0 names. The following revisions contain the **1.1** submission and supersede the earlier pins in this PR.
+
+- [Model and inference code](https://huggingface.co/antdigital-decision-eval/LingDT-Decision-VL-1.0-4B/tree/e6e38c068b820d45786fe14e9032729b156e4d26) — `e6e38c068b820d45786fe14e9032729b156e4d26`
+- [Results dataset](https://huggingface.co/datasets/antdigital-decision-eval/LingDT-Decision-VL-1.0-4B-vision-results/tree/8015a6576c835ed91c7f148632d034e58f6989f5) — `8015a6576c835ed91c7f148632d034e58f6989f5`
